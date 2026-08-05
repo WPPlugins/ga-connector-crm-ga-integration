@@ -1,0 +1,411 @@
+.ga_connector_wrap .ga_connector_status {
+    margin-top: 12px;
+}
+
+.ga_connector_wrap .ga_connector_manual_snippet {
+    display: none;
+    margin-top: 12px;
+}
+
+.ga_connector_wrap .ga_connector_manual_snippet.is-visible {
+    display: block;
+}
+
+.ga_connector_wrap .ga_connector_manual_snippet_label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.ga_connector_wrap .ga_connector_manual_label {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    cursor: pointer;
+}
+
+.ga_connector_wrap .ga_connector_manual_label input[type="checkbox"] {
+    margin-top: 3px;
+}
+
+.ga_connector_wrap .ga_connector_manual_text {
+    display: block;
+}
+
+.ga_connector_wrap .ga_connector_manual_text .description {
+    display: block;
+    margin: 3px 0 0;
+    line-height: 1.6;
+}
+
+.ga_connector_wrap .ga_connector_snippet_box {
+    position: relative;
+    background: #1e1e1e;
+    border: 1px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 0;
+    box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.08 );
+    overflow: hidden;
+}
+
+.ga_connector_wrap .ga_connector_snippet_toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 4px 0;
+}
+
+.ga_connector_wrap textarea.ga_connector_snippet {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 12px 16px 10px;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    color: #e6e6e6;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    resize: none;
+    white-space: pre;
+    overflow-x: auto;
+    height: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.ga_connector_wrap textarea.ga_connector_snippet::-webkit-scrollbar {
+    display: none;
+}
+
+.ga_connector_wrap textarea.ga_connector_snippet:focus {
+    box-shadow: none;
+    outline: 0;
+}
+
+.ga_connector_wrap textarea.ga_connector_snippet::selection {
+    background: rgba( 100, 150, 255, 0.4 );
+}
+
+.ga_connector_wrap .ga_connector_copy_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 22px;
+    height: 22px;
+    padding: 0 7px;
+    background: rgba( 255, 255, 255, 0.08 );
+    border: 1px solid rgba( 255, 255, 255, 0.18 );
+    color: #f0f0f0;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    line-height: 1;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.ga_connector_wrap .ga_connector_copy_button:hover,
+.ga_connector_wrap .ga_connector_copy_button:focus {
+    background: rgba( 255, 255, 255, 0.16 );
+    border-color: rgba( 255, 255, 255, 0.3 );
+    color: #fff;
+    box-shadow: none;
+    outline: 0;
+}
+
+.ga_connector_wrap .ga_connector_copy_button .dashicons {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+    line-height: 1;
+    color: inherit !important;
+}
+
+.ga_connector_wrap .ga_connector_copy_button.is-copied {
+    background: #2a7d2a;
+    border-color: #2a7d2a;
+    color: #fff;
+}
+
+.ga_connector_wrap input[type="password"].regular-text {
+    font-family: Consolas, Monaco, monospace;
+    letter-spacing: 1px;
+}
+
+.ga_connector_wrap .ga_connector_api_key_field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+}
+
+.ga_connector_wrap .ga_connector_api_key_field > input {
+    flex-grow: 1;
+}
+
+.ga_connector_wrap .ga_connector_reveal_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    margin-left: -2px;
+}
+
+.ga_connector_wrap .ga_connector_reveal_button .dashicons {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.ga_connector_wrap .ga_connector_card {
+    margin-top: 16px;
+    padding: 4px 20px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba( 0, 0, 0, 0.04 );
+}
+
+.ga_connector_wrap .ga_connector_card_title {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 14px 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ga_connector_wrap .ga_connector_form_table {
+    margin: 0;
+}
+
+/* Divider between rows, mirroring the settings mockup's row separators. */
+.ga_connector_wrap .ga_connector_form_table > tbody > tr:not( :first-child ) > th,
+.ga_connector_wrap .ga_connector_form_table > tbody > tr:not( :first-child ) > td {
+    border-top: 1px solid #f0f0f1;
+}
+
+.ga_connector_wrap .ga_connector_form_table > tbody > tr > th {
+    width: 200px;
+    padding: 22px 10px 22px 0;
+    color: #1d2327;
+}
+
+.ga_connector_wrap .ga_connector_form_table > tbody > tr > td {
+    padding: 20px 0;
+}
+
+/* Pin every helper text in the card to one size/rhythm so <p class="description">
+   and <span class="description"> render identically (WordPress's .form-table td
+   font-size otherwise wins over a plain .description for the span variants). */
+.ga_connector_wrap .ga_connector_card .description {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ga_connector_wrap .ga_connector_endpoint_row {
+    display: none;
+}
+
+.ga_connector_wrap .ga_connector_endpoint_row.is-visible {
+    display: table-row;
+}
+
+.ga_connector_wrap .ga_connector_tooltip {
+    position: relative;
+    display: inline-flex;
+    margin-left: 4px;
+    vertical-align: text-bottom;
+}
+
+.ga_connector_wrap .ga_connector_info {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    line-height: 1;
+    color: #787c82;
+    cursor: help;
+}
+
+.ga_connector_wrap .ga_connector_tooltip:hover .ga_connector_info,
+.ga_connector_wrap .ga_connector_info:focus {
+    color: #2271b1;
+    outline: 0;
+}
+
+.ga_connector_wrap .ga_connector_tooltip_text {
+    position: absolute;
+    left: 50%;
+    bottom: calc( 100% + 8px );
+    z-index: 100;
+    transform: translateX( -50% );
+    width: max-content;
+    max-width: 260px;
+    padding: 6px 9px;
+    background: #1d2327;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: left;
+    box-shadow: 0 2px 6px rgba( 0, 0, 0, 0.25 );
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Arrow */
+.ga_connector_wrap .ga_connector_tooltip_text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX( -50% );
+    border: 5px solid transparent;
+    border-top-color: #1d2327;
+}
+
+.ga_connector_wrap .ga_connector_tooltip:hover .ga_connector_tooltip_text,
+.ga_connector_wrap .ga_connector_info:focus + .ga_connector_tooltip_text {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ga_connector_wrap .ga_connector_endpoint_option {
+    display: inline-block;
+    margin-right: 1.5em;
+    margin-bottom: 4px;
+}
+
+.ga_connector_wrap .ga_connector_endpoint_option code {
+    background: #f6f7f7;
+    padding: 1px 6px;
+    margin-left: 4px;
+}
+
+.ga_connector_wrap .ga_connector_custom_url {
+    display: none;
+    margin-top: 8px;
+}
+
+.ga_connector_wrap .ga_connector_custom_url.is-visible {
+    display: block;
+}
+
+.ga_connector_wrap .ga_connector_domains {
+    width: 100%;
+}
+
+/* Pre-init textarea matches the pill field's box so enhancement does not shift layout. */
+.ga_connector_wrap textarea.ga_connector_domains_source {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 52px;
+    margin: 0;
+    padding: 13px 6px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: none;
+}
+
+.ga_connector_wrap .ga_connector_domains_source.is-enhanced {
+    display: none;
+}
+
+.ga_connector_wrap .ga_connector_pill_field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 5px 6px;
+    background: #fff;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    cursor: text;
+}
+
+.ga_connector_wrap .ga_connector_pill_field:focus-within {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.ga_connector_wrap .ga_connector_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    padding: 2px 4px 2px 8px;
+    background: #f0f0f1;
+    border: 1px solid #c3c4c7;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ga_connector_wrap .ga_connector_pill_label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ga_connector_wrap .ga_connector_pill_remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: #646970;
+    cursor: pointer;
+}
+
+.ga_connector_wrap .ga_connector_pill_remove:hover,
+.ga_connector_wrap .ga_connector_pill_remove:focus {
+    background: #d63638;
+    color: #fff;
+    box-shadow: none;
+    outline: 0;
+}
+
+.ga_connector_wrap .ga_connector_pill_remove .dashicons {
+    width: 14px;
+    height: 14px;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.ga_connector_wrap .ga_connector_pill_input {
+    flex: 1 0 120px;
+    min-width: 120px;
+    margin: 0;
+    /* No inner padding: the field's 5px 6px padding then matches the textarea's. */
+    padding: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ga_connector_wrap .ga_connector_pill_input:focus {
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+}

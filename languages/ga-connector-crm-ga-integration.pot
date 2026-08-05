@@ -1,0 +1,203 @@
+# Copyright (C) 2026 GA Connector
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: GA Connector – CRM & GA integration 0.7.0\n"
+"Report-Msgid-Bugs-To: https://gaconnector.com/\n"
+"POT-Creation-Date: 2026-07-31 14:47+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language-Team: \n"
+"X-Generator: scripts/make-pot.php\n"
+"X-Domain: ga-connector-crm-ga-integration\n"
+
+#: src/Settings/SettingsPage.php:258
+msgid "A key is saved. Leave this field as-is to keep the current key, or paste a new key to replace it."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:397
+msgid "API endpoint"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:349
+msgid "API key"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:306
+msgid "Add a domain and press Enter"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:218
+#: src/Settings/SettingsPage.php:558
+msgid "Connected to %1$s (%2$s)."
+msgstr ""
+
+#: src/Settings/AccountVerifier.php:148
+msgid "Connected."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:290
+msgid "Copied!"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:290
+#: src/Settings/SettingsPage.php:292
+msgid "Copy"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:286
+msgid "Copy this tag into Google Tag Manager, your consent banner, or wherever you load tracking scripts:"
+msgstr ""
+
+#: src/Settings/AccountVerifier.php:74
+msgid "Could not determine the site domain."
+msgstr ""
+
+#: src/Settings/AccountVerifier.php:86
+msgid "Could not reach the GA Connector API: %s"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:569
+msgid "Could not verify the API key right now."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:429
+msgid "Custom"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:159
+msgid "Custom API endpoint must start with http:// or https://."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:446
+msgid "Custom URL"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:361
+msgid "Debug mode"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:388
+msgid "Developer Settings"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:384
+msgid "Developer settings are visible because GA_CONNECTOR_DEV_MODE is set to true in wp-config.php."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:281
+msgid "Don't add the tracker automatically; load it through a tag manager or consent banner."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:332
+msgid "Enable debug mode"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:451
+msgid "For GA Connector staff use. Changing this re-verifies the API key against the new endpoint."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:43
+#: src/Settings/SettingsPage.php:44
+#: src/Settings/SettingsPage.php:475
+msgid "GA Connector"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:263
+msgid "GA Connector dashboard"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:335
+msgid "Helps GA Connector staff diagnose issues with this site. Only turn this on when asked to."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:253
+msgid "Hide API key"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:357
+msgid "Internal domains"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:428
+msgid "Local"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:280
+msgid "Manual injection"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:320
+msgid "One domain per line. List your other domains here so a visitor's tracking session continues when they move between them (for example from acme.com to acmestore.com)."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:262
+msgid "Paste your API key from the %s."
+msgstr ""
+
+#: src/Settings/AccountVerifier.php:66
+msgid "Please enter an API key."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:426
+msgid "Production"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:311
+msgid "Remove %s"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:484
+msgid "Save changes"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:353
+msgid "Script injection"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:252
+msgid "Show API key"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:427
+msgid "Staging"
+msgstr ""
+
+#: src/Settings/AccountVerifier.php:95
+msgid "The API key is invalid. Double-check the value from your GA Connector dashboard."
+msgstr ""
+
+#: src/Settings/AccountVerifier.php:135
+msgid "This site's domain (%1$s) is not registered on your GA Connector account. Registered domains: %2$s"
+msgstr ""
+
+#: src/Settings/SettingsPage.php:582
+msgid "Tracking is off."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:548
+msgid "Tracking is off. Enter your API key below to get started."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:555
+#: src/Settings/SettingsPage.php:575
+msgid "Tracking is on."
+msgstr ""
+
+#: src/Settings/AccountVerifier.php:111
+msgid "Unexpected response from the GA Connector API (HTTP %d)."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:576
+msgid "We could not re-verify your API key just now, so tracking continues using the last successful check."
+msgstr ""
+
+#: src/Settings/AccountVerifier.php:102
+msgid "Your GA Connector subscription is not active. Please update billing and try again."
+msgstr ""
+
+#: src/Settings/SettingsPage.php:248
+msgid "gac_api_..."
+msgstr ""
+
