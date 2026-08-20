@@ -11,6 +11,7 @@ declare( strict_types=1 );
 namespace GA_Connector\Rest;
 
 use GA_Connector\Api\TrackingApiClient;
+use GA_Connector\Support\ClientIp;
 use GA_Connector\Support\Options;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -82,37 +83,11 @@ final class PageviewController {
 	}
 
 	/**
-	 * Pulls the visitor's IP from request headers, preferring a single
-	 * well-formed address from common reverse-proxy headers, falling back
-	 * to REMOTE_ADDR, and using `-` as the last resort sentinel.
+	 * Pulls the visitor's IP using the same algorithm as the PHP library's
+	 * Request::clientIp() (CDN headers in priority order, then public
+	 * REMOTE_ADDR, else the shared default IP).
 	 */
 	public static function resolve_client_ip(): string {
-		$candidates = array();
-
-		if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-			$forwarded    = (string) wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$parts        = explode( ',', $forwarded );
-			$candidates[] = trim( (string) reset( $parts ) );
-		}
-		if ( ! empty( $_SERVER['HTTP_X_REAL_IP'] ) ) {
-			$candidates[] = trim( (string) wp_unslash( $_SERVER['HTTP_X_REAL_IP'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		}
-		if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
-			$candidates[] = trim( (string) wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		}
-		if ( ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
-			$candidates[] = trim( (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		}
-
-		foreach ( $candidates as $candidate ) {
-			if ( '' === $candidate ) {
-				continue;
-			}
-			if ( false !== filter_var( $candidate, FILTER_VALIDATE_IP ) ) {
-				return $candidate;
-			}
-		}
-
-		return '-';
+		return ClientIp::resolve();
 	}
 }
