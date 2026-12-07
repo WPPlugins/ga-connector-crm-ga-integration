@@ -11,8 +11,8 @@ declare( strict_types=1 );
 namespace GA_Connector\Rest;
 
 use GA_Connector\Api\TrackingApiClient;
+use GA_Connector\Support\RestAddress;
 use GA_Connector\Support\ScriptAttributes;
-use WP_Http;
 use WP_REST_Request;
 
 defined( 'ABSPATH' ) || exit;
@@ -47,11 +47,9 @@ final class JsProxyController {
 			exit;
 		}
 
-		$base_url = self::base_url();
-
 		$body = str_replace(
 			array( '{{PAGEVIEW_URL}}', '{{IDENTIFY_URL}}' ),
-			array( $base_url . '/events/pageview', $base_url . '/events/identify' ),
+			array( RestAddress::url( RestAddress::PAGEVIEW ), RestAddress::url( RestAddress::IDENTIFY ) ),
 			$body
 		);
 
@@ -70,22 +68,6 @@ final class JsProxyController {
 	}
 
 	/**
-	 * An absolute URL (scheme + host). rest_url() can be filtered to
-	 * return a root- or scheme-relative URL, which breaks the tracker when it
-	 * is loaded cross-origin (e.g. via Google Tag Manager or a consent banner),
-	 * so any relative value is resolved against the site home URL.
-	 */
-	public static function base_url(): string {
-		$url = rest_url( GA_CONNECTOR_REST_NAMESPACE );
-
-		if ( ! preg_match( '#^https?://#i', $url ) ) {
-			$url = WP_Http::make_absolute_url( $url, home_url( '/' ) );
-		}
-
-		return untrailingslashit( $url );
-	}
-
-	/**
 	 * Builds the full tracker <script> tag shown to customers for manual
 	 * injection (GTM, consent banner, etc.), rendered escaped inside a
 	 * <textarea> on the settings page for the user to copy. The plugin never
@@ -97,7 +79,7 @@ final class JsProxyController {
 	 * it alone.
 	 */
 	public static function manual_script_tag(): string {
-		$src = self::base_url() . '/js';
+		$src = RestAddress::url( RestAddress::TRACK_JS );
 		return sprintf(
       // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Manual-injection snippet string (GTM/consent), not a WP-enqueued asset.
 			'<script src="%s" async %s></script>',

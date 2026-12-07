@@ -2,7 +2,8 @@
 /**
  * Excludes the tracker script and the inline bootstrap (__gacSettings) from
  * caching/optimization plugins that ignore the shared opt-out HTML attributes
- * and instead match on URL/content patterns.
+ * and instead match on URL/content patterns. The same goes for tracker, the
+ * cookie-based script (proxied at /tc/js), and its inline hidden-field block.
  *
  * - WP Rocket: ignores HTML attributes entirely (its `nowprocket` marker is a
  *   URL query parameter, not a tag attribute), so opting out requires its
@@ -17,6 +18,8 @@ declare( strict_types=1 );
 
 namespace GA_Connector\Frontend;
 
+use GA_Connector\Support\RestAddress;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -28,7 +31,8 @@ final class CacheOptimization {
 
 
 	/**
-	 * Content tokens identifying the inline block emitted by ContextInjector.
+	 * Content tokens identifying the inline blocks emitted by ContextInjector
+	 * (__gacSettings) and CookieTrackerScript (the hidden-field function).
 	 * Delay JS matches these against the whole <script>...</script> tag, so a
 	 * content substring is sufficient.
 	 *
@@ -36,6 +40,7 @@ final class CacheOptimization {
 	 */
 	private const INLINE_TOKENS = array(
 		'__gacSettings',
+		CookieTrackerScript::FIELDS_FUNCTION,
 	);
 
 	/**
@@ -54,17 +59,36 @@ final class CacheOptimization {
 	}
 
 	/**
-	 * The URL fragments that identify the proxied tracker request. Covers both
-	 * pretty permalinks (/wp-json/ga_connector/js) and the plain-permalink REST
-	 * form (?rest_route=/ga_connector/js).
+	 * The URL fragments that identify the proxied script requests: track's
+	 * and tracker's scripts, at every address the site registers (see
+	 * RestAddress). Covers both pretty permalinks (/wp-json/ga_connector/js)
+	 * and the plain-permalink REST form (?rest_route=/ga_connector/js).
 	 *
 	 * @return array<int,string>
 	 */
 	private function tracker_url_patterns(): array {
-		return array(
-			'/wp-json/' . GA_CONNECTOR_REST_NAMESPACE . '/js',
-			'rest_route=/' . GA_CONNECTOR_REST_NAMESPACE . '/js',
-		);
+		$patterns = array();
+		foreach ( $this->script_paths() as $path ) {
+			$patterns[] = '/wp-json/' . $path;
+			$patterns[] = 'rest_route=/' . $path;
+		}
+		return $patterns;
+	}
+
+	/**
+	 * REST paths of the proxied scripts, track's and tracker's, at every
+	 * registered address, e.g. "ga_connector/js" and "ga_connector/tc/js".
+	 *
+	 * @return array<int,string>
+	 */
+	private function script_paths(): array {
+		$paths = array();
+		foreach ( RestAddress::registrations() as $registration ) {
+			if ( in_array( $registration['route'], array( RestAddress::TRACK_JS, RestAddress::TRACKER_JS ), true ) ) {
+				$paths[] = $registration['namespace'] . $registration['path'];
+			}
+		}
+		return $paths;
 	}
 
 	/**
@@ -96,8 +120,8 @@ final class CacheOptimization {
 	}
 
 	/**
-	 * Exclude the site host from WP Rocket external JS combine, so the tracker
-	 * served from /wp-json is never aggregated.
+	 * Exclude the site host from WP Rocket external JS combine, so the scripts
+	 * served from /wp-json are never aggregated.
 	 *
 	 * @param mixed $exclusions Array of host fragments.
 	 *
@@ -109,15 +133,17 @@ final class CacheOptimization {
 		$exclusions = $this->normalize( $exclusions );
 
 		if ( '' !== $host ) {
-			$exclusions[] = $host . '/wp-json/' . GA_CONNECTOR_REST_NAMESPACE . '/js';
+			foreach ( $this->script_paths() as $path ) {
+				$exclusions[] = $host . '/wp-json/' . $path;
+			}
 		}
 
 		return $exclusions;
 	}
 
 	/**
-	 * Exclude the inline bootstrap (__gacSettings) from WP Rocket inline JS
-	 * combine.
+	 * Exclude the inline bootstrap (__gacSettings) and tracker's hidden-field
+	 * block from WP Rocket inline JS combine.
 	 *
 	 * @param mixed $exclusions Array of inline content fragments.
 	 *
@@ -128,15 +154,18 @@ final class CacheOptimization {
 	}
 
 	/**
-	 * Exclude the tracker path from WP-Optimize's JS minify/combine/defer.
+	 * Exclude the script paths (track's /js and tracker's /tc/js) from
+	 * WP-Optimize's JS minify/combine/defer.
 	 *
 	 * @param mixed $exclusions Array of path/URL fragments to exclude.
 	 *
 	 * @return array<int,string>
 	 */
 	public function exclude_from_wp_optimize( $exclusions ): array {
-		$exclusions   = $this->normalize( $exclusions );
-		$exclusions[] = '/wp-json/' . GA_CONNECTOR_REST_NAMESPACE . '/js';
+		$exclusions = $this->normalize( $exclusions );
+		foreach ( $this->script_paths() as $path ) {
+			$exclusions[] = '/wp-json/' . $path;
+		}
 
 		return $exclusions;
 	}

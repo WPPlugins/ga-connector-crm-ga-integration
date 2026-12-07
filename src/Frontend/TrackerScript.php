@@ -4,6 +4,9 @@
  * cache/optimizer opt-out attributes through the script_loader_tag filter so
  * other plugins cannot defer, combine, minify, or strip it.
  *
+ * This is track, the server-side script. tracker, the cookie-based script, is
+ * loaded by CookieTrackerScript.
+ *
  * @package GA_Connector
  */
 
@@ -11,8 +14,8 @@ declare( strict_types=1 );
 
 namespace GA_Connector\Frontend;
 
-use GA_Connector\Rest\JsProxyController;
 use GA_Connector\Support\Options;
+use GA_Connector\Support\RestAddress;
 use GA_Connector\Support\ScriptAttributes;
 
 defined( 'ABSPATH' ) || exit;
@@ -36,10 +39,11 @@ final class TrackerScript {
 	}
 
 	/**
-	 * Enqueues the tracker script unless tracking is off or in manual mode.
+	 * Enqueues the tracker script unless tracking is off, the tracking type
+	 * leaves track out, or injection is manual.
 	 */
 	public function enqueue(): void {
-		if ( ! Options::is_connected() ) {
+		if ( ! Options::is_connected() || ! Options::uses_smart_tracking() ) {
 			return;
 		}
 
@@ -54,7 +58,7 @@ final class TrackerScript {
 		// $in_footer and would push the tracker into the footer.
 		wp_enqueue_script(
 			self::HANDLE,
-			JsProxyController::base_url() . '/js',
+			RestAddress::url( RestAddress::TRACK_JS ),
 			array(),
 			GA_CONNECTOR_VERSION,
 			false

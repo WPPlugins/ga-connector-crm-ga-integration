@@ -11,6 +11,7 @@ namespace GA_Connector;
 
 use GA_Connector\Frontend\CacheOptimization;
 use GA_Connector\Frontend\ContextInjector;
+use GA_Connector\Frontend\CookieTrackerScript;
 use GA_Connector\Frontend\TrackerScript;
 use GA_Connector\Rest\RestRoutes;
 use GA_Connector\Settings\SettingsPage;
@@ -65,6 +66,7 @@ final class Plugin {
 
 		( new ContextInjector() )->register();
 		( new TrackerScript() )->register();
+		( new CookieTrackerScript() )->register();
 		( new CacheOptimization() )->register();
 		( new RestRoutes() )->register();
 		( new SettingsPage() )->register();

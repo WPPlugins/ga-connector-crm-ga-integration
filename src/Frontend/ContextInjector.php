@@ -56,12 +56,14 @@ final class ContextInjector {
 
 		if ( $debug ) {
 			$js .= "// [GA Connector] debug mode enabled.\n";
+			$js .= '// [GA Connector] tracking type: ' . Options::tracking_type() . ".\n";
 			$js .= Options::manual_injection()
 			? "// [GA Connector] manual injection mode enabled; tracker script is not auto-injected.\n"
 			: "// [GA Connector] auto injection mode enabled; tracker script is enqueued.\n";
 		}
 
-		$settings = $this->build_settings();
+		// __gacSettings is read only by track's script. tracker never reads it.
+		$settings = Options::uses_smart_tracking() ? $this->build_settings() : array();
 		if ( array() !== $settings ) {
 			$encoded_settings = wp_json_encode( $settings, $json_flags );
 			if ( false !== $encoded_settings ) {

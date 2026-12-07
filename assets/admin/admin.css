@@ -1,5 +1,273 @@
-.ga_connector_wrap .ga_connector_status {
-    margin-top: 12px;
+/* Status card, in GA Connector's brand blue (the WordPress.org banner's): the
+   logo, the version, links to the setup guide and the dashboard, and one
+   status line. The rest of the page stays core WordPress.
+   The selector beats the generic .ga_connector_card rules, which come later. */
+.ga_connector_wrap .ga_connector_card.ga_connector_status_card {
+    position: relative;
+    padding: 20px 28px;
+    overflow: hidden;
+    border-color: #134a80;
+    border-radius: 6px;
+    background: linear-gradient( 135deg, #1d64a8 0%, #185898 55%, #144a80 100% );
+    box-shadow: 0 6px 18px rgba( 19, 74, 128, 0.2 );
+    color: #fff;
+}
+
+/* The logo mark, large and faint, running off the right edge. */
+.ga_connector_wrap .ga_connector_status_watermark {
+    position: absolute;
+    top: -40px;
+    right: -56px;
+    width: 300px;
+    height: 300px;
+    opacity: 0.07;
+    pointer-events: none;
+}
+
+.ga_connector_wrap .ga_connector_status_watermark path {
+    fill: #fff;
+}
+
+.ga_connector_wrap .ga_connector_status_brand {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 20px;
+}
+
+.ga_connector_wrap .ga_connector_status_name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* The plugin version, quiet beside the name. */
+.ga_connector_wrap .ga_connector_status_version {
+    color: rgba( 255, 255, 255, 0.72 );
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.ga_connector_wrap .ga_connector_status_logo {
+    width: 26px;
+    height: 26px;
+}
+
+.ga_connector_wrap .ga_connector_status_logo .ga_connector_logo_top {
+    fill: #d53237;
+}
+
+.ga_connector_wrap .ga_connector_status_logo .ga_connector_logo_bottom {
+    fill: #fff;
+}
+
+/* The top row's buttons: Open dashboard, solid white since it's where setup
+   continues, and Setup guide, outlined. */
+.ga_connector_wrap .ga_connector_status_links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.ga_connector_wrap .ga_connector_status_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ga_connector_wrap .ga_connector_status_button.is-primary {
+    background: #fff;
+    color: #185898;
+}
+
+.ga_connector_wrap .ga_connector_status_button.is-primary:hover {
+    background: #e8f0f9;
+    color: #134a80;
+}
+
+.ga_connector_wrap .ga_connector_status_button.is-secondary {
+    background: transparent;
+    color: #fff;
+}
+
+.ga_connector_wrap .ga_connector_status_button.is-secondary:hover {
+    background: rgba( 255, 255, 255, 0.14 );
+    color: #fff;
+}
+
+.ga_connector_wrap .ga_connector_status_button:focus {
+    box-shadow: none;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.ga_connector_wrap .ga_connector_status_button .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+/* The status line: a white badge with the state's icon, then one sentence. */
+.ga_connector_wrap .ga_connector_status_line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.ga_connector_wrap .ga_connector_status_icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba( 8, 33, 61, 0.25 );
+    font-size: 22px;
+    line-height: 36px;
+    text-align: center;
+}
+
+.ga_connector_wrap .is-success .ga_connector_status_icon {
+    color: #00a32a;
+}
+
+.ga_connector_wrap .is-warning .ga_connector_status_icon {
+    color: #996800;
+}
+
+.ga_connector_wrap .is-error .ga_connector_status_icon {
+    color: #d63638;
+}
+
+.ga_connector_wrap .is-setup .ga_connector_status_icon {
+    color: #185898;
+}
+
+/* One soft ring around the check as the page loads with the plugin set up. */
+@keyframes ga_connector_ring {
+    from {
+        box-shadow: 0 2px 8px rgba( 8, 33, 61, 0.25 ), 0 0 0 0 rgba( 255, 255, 255, 0.55 );
+    }
+
+    to {
+        box-shadow: 0 2px 8px rgba( 8, 33, 61, 0.25 ), 0 0 0 14px rgba( 255, 255, 255, 0 );
+    }
+}
+
+@media ( prefers-reduced-motion: no-preference ) {
+    .ga_connector_wrap .is-success .ga_connector_status_icon {
+        animation: ga_connector_ring 1.6s cubic-bezier( 0.16, 1, 0.3, 1 ) 0.3s 1;
+    }
+}
+
+.ga_connector_wrap .ga_connector_status_message {
+    min-width: 0;
+}
+
+.ga_connector_wrap .ga_connector_status_message strong {
+    font-weight: 600;
+}
+
+.ga_connector_wrap .ga_connector_status_message a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ga_connector_wrap .ga_connector_status_message a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.ga_connector_wrap .ga_connector_status_message a:focus {
+    border-radius: 2px;
+    box-shadow: none;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* API key row in Core settings: the saved key's hint and "Change API key",
+   which opens the input below them. */
+.ga_connector_wrap .ga_connector_key_hint {
+    padding: 3px 8px;
+    border: 1px solid #dcdcde;
+    border-radius: 2px;
+    background: #f6f7f7;
+    color: #1d2327;
+    font-size: 13px;
+}
+
+.ga_connector_wrap .ga_connector_key_change > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.ga_connector_wrap .ga_connector_key_change > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ga_connector_wrap .ga_connector_key_change > summary:focus {
+    box-shadow: none;
+    outline: 0;
+}
+
+.ga_connector_wrap .ga_connector_key_change > summary:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var( --wp-admin-theme-color, #2271b1 );
+    outline-offset: 4px;
+}
+
+.ga_connector_wrap .ga_connector_key_change[open] .ga_connector_key_action {
+    display: none;
+}
+
+.ga_connector_wrap .ga_connector_key_panel {
+    margin-top: 14px;
+}
+
+.ga_connector_wrap .ga_connector_key_label {
+    display: block;
+    margin: 0 0 8px;
+    color: #1d2327;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ga_connector_wrap .ga_connector_key_editor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+}
+
+.ga_connector_wrap .ga_connector_key_actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .ga_connector_wrap .ga_connector_manual_snippet {
@@ -36,6 +304,112 @@
     display: block;
     margin: 3px 0 0;
     line-height: 1.6;
+}
+
+/* Tracking type radio list. */
+.ga_connector_wrap .ga_connector_tracking_type {
+    display: grid;
+    gap: 10px;
+}
+
+.ga_connector_wrap .ga_connector_tracking_type_option {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    cursor: pointer;
+}
+
+.ga_connector_wrap .ga_connector_tracking_type_option input[type="radio"] {
+    margin-top: 3px;
+}
+
+.ga_connector_wrap .ga_connector_tracking_type_text {
+    display: block;
+}
+
+.ga_connector_wrap .ga_connector_tracking_type_text .description {
+    display: block;
+    margin: 3px 0 0;
+    line-height: 1.6;
+}
+
+.ga_connector_wrap .ga_connector_badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 0 7px;
+    border-radius: 10px;
+    background: #edfaef;
+    color: #00731d;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    vertical-align: 1px;
+}
+
+/* "Unsupported" on the options that run smart tracking when the account's
+   CRM doesn't work with it, in the warning colours of the notice under them. */
+.ga_connector_wrap .ga_connector_badge_unsupported {
+    background: #fcf9e8;
+    color: #8a5d00;
+}
+
+/* Those options are faded, so they read as ones to avoid. They stay
+   selectable; the warning under each stays at full strength. */
+.ga_connector_wrap .ga_connector_tracking_type_option.is-unsupported {
+    opacity: 0.55;
+}
+
+/* Before the first connect the choices are disabled (a disabled fieldset),
+   with a line above them saying why. */
+.ga_connector_wrap .ga_connector_tracking_type:disabled .ga_connector_tracking_type_option {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.ga_connector_wrap .ga_connector_tracking_type_pending {
+    margin: 0 0 10px;
+}
+
+/* The warning under Smart tracking when the account's CRM doesn't work with
+   it: a core inline warning notice, lined up with the option's text like the
+   hidden-fields note. */
+.ga_connector_wrap .ga_connector_tracking_mismatch {
+    margin: 0 0 4px 28px;
+}
+
+.ga_connector_wrap .ga_connector_tracking_mismatch p {
+    margin: 8px 0;
+}
+
+/* The CRM on the account, under the saved key's hint. */
+.ga_connector_wrap .ga_connector_key_crm {
+    margin-top: 8px;
+}
+
+/* Under the tracking types, why the API recommended one from usage. */
+.ga_connector_wrap .ga_connector_tracking_type_reason {
+    margin-top: 8px;
+}
+
+/* The hidden-fields note: a core inline info notice (notice notice-info
+   inline) under the option it belongs to, lined up with the option's text.
+   Only the spacing is ours. */
+.ga_connector_wrap .ga_connector_tracking_notes {
+    margin: 0 0 4px 28px;
+}
+
+/* The consent banner and GTM guide links, lined up with the checkbox text. */
+.ga_connector_wrap .ga_connector_manual_guides {
+    margin: 6px 0 0 28px;
+}
+
+/* Parts of the page that apply to some tracking types only (see admin.js). */
+.ga_connector_wrap [data-ga-connector-types][hidden] {
+    display: none;
+}
+
+.ga_connector_wrap .ga_connector_tracking_notes p {
+    margin: 8px 0;
 }
 
 .ga_connector_wrap .ga_connector_snippet_box {
@@ -134,15 +508,24 @@
     letter-spacing: 1px;
 }
 
+/* The key itself is monospace; the placeholder asking for it is not. */
+.ga_connector_wrap input[type="password"].regular-text:placeholder-shown {
+    font-family: inherit;
+    letter-spacing: normal;
+}
+
 .ga_connector_wrap .ga_connector_api_key_field {
     display: inline-flex;
+    flex: 1 1 320px;
     align-items: center;
     gap: 0;
-    width: 100%;
+    max-width: 480px;
 }
 
 .ga_connector_wrap .ga_connector_api_key_field > input {
     flex-grow: 1;
+    width: auto;
+    min-width: 0;
 }
 
 .ga_connector_wrap .ga_connector_reveal_button {
@@ -169,13 +552,31 @@
     box-shadow: 0 1px 1px rgba( 0, 0, 0, 0.04 );
 }
 
-.ga_connector_wrap .ga_connector_card_title {
-    display: flex;
-    align-items: center;
+/* Core settings and Advanced settings: a plain heading over the card's table. */
+.ga_connector_wrap .ga_connector_card_heading {
     margin: 0;
-    padding: 14px 0 4px;
+    padding: 18px 0 2px;
+    color: #1d2327;
     font-size: 15px;
     font-weight: 600;
+}
+
+/* Title of the collapsible Plugin Development Settings: the card is a
+   <details> and its title the <summary>. */
+.ga_connector_wrap .ga_connector_card_title {
+    margin: 0;
+    padding: 14px 0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ga_connector_wrap details[open] > .ga_connector_card_title {
+    padding-bottom: 4px;
+}
+
+.ga_connector_wrap .ga_connector_card > .description {
+    margin: 4px 0 0;
 }
 
 .ga_connector_wrap .ga_connector_form_table {
@@ -214,68 +615,6 @@
     display: table-row;
 }
 
-.ga_connector_wrap .ga_connector_tooltip {
-    position: relative;
-    display: inline-flex;
-    margin-left: 4px;
-    vertical-align: text-bottom;
-}
-
-.ga_connector_wrap .ga_connector_info {
-    width: 16px;
-    height: 16px;
-    font-size: 16px;
-    line-height: 1;
-    color: #787c82;
-    cursor: help;
-}
-
-.ga_connector_wrap .ga_connector_tooltip:hover .ga_connector_info,
-.ga_connector_wrap .ga_connector_info:focus {
-    color: #2271b1;
-    outline: 0;
-}
-
-.ga_connector_wrap .ga_connector_tooltip_text {
-    position: absolute;
-    left: 50%;
-    bottom: calc( 100% + 8px );
-    z-index: 100;
-    transform: translateX( -50% );
-    width: max-content;
-    max-width: 260px;
-    padding: 6px 9px;
-    background: #1d2327;
-    border-radius: 4px;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.4;
-    white-space: normal;
-    text-align: left;
-    box-shadow: 0 2px 6px rgba( 0, 0, 0, 0.25 );
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-/* Arrow */
-.ga_connector_wrap .ga_connector_tooltip_text::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX( -50% );
-    border: 5px solid transparent;
-    border-top-color: #1d2327;
-}
-
-.ga_connector_wrap .ga_connector_tooltip:hover .ga_connector_tooltip_text,
-.ga_connector_wrap .ga_connector_info:focus + .ga_connector_tooltip_text {
-    opacity: 1;
-    visibility: visible;
-}
-
 .ga_connector_wrap .ga_connector_endpoint_option {
     display: inline-block;
     margin-right: 1.5em;
@@ -301,18 +640,19 @@
     width: 100%;
 }
 
-/* Pre-init textarea matches the pill field's box so enhancement does not shift layout. */
+/* Before admin.js turns it into chips, the textarea takes the chip field's box,
+   so the row doesn't jump. */
 .ga_connector_wrap textarea.ga_connector_domains_source {
     display: block;
     width: 100%;
     box-sizing: border-box;
-    min-height: 52px;
+    min-height: 40px;
     margin: 0;
-    padding: 13px 6px;
-    border: 1px solid #8c8f94;
-    border-radius: 4px;
-    font-size: 13px;
-    line-height: 1.6;
+    padding: 6px 12px;
+    border: 1px solid #949494;
+    border-radius: 2px;
+    font-size: 14px;
+    line-height: 26px;
     resize: none;
 }
 
@@ -320,38 +660,41 @@
     display: none;
 }
 
+/* The chip field: one chip per domain, in a box that matches core text inputs
+   (40px tall, 2px corners, the admin theme color on focus). */
 .ga_connector_wrap .ga_connector_pill_field {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
     width: 100%;
-    min-height: 36px;
+    min-height: 40px;
     box-sizing: border-box;
-    padding: 5px 6px;
+    padding: 6px;
     background: #fff;
-    border: 1px solid #8c8f94;
-    border-radius: 4px;
+    border: 1px solid #949494;
+    border-radius: 2px;
     cursor: text;
 }
 
 .ga_connector_wrap .ga_connector_pill_field:focus-within {
-    border-color: #2271b1;
-    box-shadow: 0 0 0 1px #2271b1;
+    border-color: var( --wp-admin-theme-color, #2271b1 );
+    box-shadow: 0 0 0 var( --wp-admin-border-width-focus, 1px ) var( --wp-admin-theme-color, #2271b1 );
     outline: 2px solid transparent;
 }
 
 .ga_connector_wrap .ga_connector_pill {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
     max-width: 100%;
-    padding: 2px 4px 2px 8px;
-    background: #f0f0f1;
-    border: 1px solid #c3c4c7;
-    border-radius: 12px;
-    font-size: 12px;
-    line-height: 1.6;
+    height: 26px;
+    box-sizing: border-box;
+    padding: 0 2px 0 8px;
+    background: #f0f0f0;
+    border-radius: 2px;
+    color: #1e1e1e;
+    font-size: 13px;
+    line-height: 26px;
 }
 
 .ga_connector_wrap .ga_connector_pill_label {
@@ -362,50 +705,131 @@
 
 .ga_connector_wrap .ga_connector_pill_remove {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
+    min-height: 0;
+    margin: 0 0 0 4px;
     padding: 0;
-    margin: 0;
     background: transparent;
     border: 0;
-    border-radius: 50%;
-    color: #646970;
+    border-radius: 2px;
+    color: #757575;
     cursor: pointer;
 }
 
-.ga_connector_wrap .ga_connector_pill_remove:hover,
+.ga_connector_wrap .ga_connector_pill_remove:hover {
+    background: #ddd;
+    color: #1e1e1e;
+}
+
 .ga_connector_wrap .ga_connector_pill_remove:focus {
-    background: #d63638;
-    color: #fff;
     box-shadow: none;
     outline: 0;
 }
 
+.ga_connector_wrap .ga_connector_pill_remove:focus-visible {
+    color: #1e1e1e;
+    outline: 2px solid var( --wp-admin-theme-color, #2271b1 );
+    outline-offset: -2px;
+}
+
 .ga_connector_wrap .ga_connector_pill_remove .dashicons {
-    width: 14px;
-    height: 14px;
-    font-size: 14px;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
     line-height: 1;
 }
 
 .ga_connector_wrap .ga_connector_pill_input {
-    flex: 1 0 120px;
-    min-width: 120px;
+    flex: 1 0 180px;
+    min-width: 180px;
+    height: 26px;
+    min-height: 0;
     margin: 0;
-    /* No inner padding: the field's 5px 6px padding then matches the textarea's. */
-    padding: 0;
+    padding: 0 6px;
     background: transparent;
     border: 0;
     outline: 0;
     box-shadow: none;
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 26px;
 }
 
 .ga_connector_wrap .ga_connector_pill_input:focus {
     border: 0;
     outline: 0;
     box-shadow: none;
+}
+
+.ga_connector_wrap .ga_connector_pill_input::placeholder {
+    color: #757575;
+}
+
+/* Phones and small tablets, where core stacks each row's label above its field. */
+@media screen and ( max-width: 782px ) {
+    .ga_connector_wrap .ga_connector_form_table > tbody > tr > th {
+        width: auto;
+        padding: 20px 0 8px;
+    }
+
+    .ga_connector_wrap .ga_connector_form_table > tbody > tr > td {
+        padding: 0 0 20px;
+    }
+
+    /* One divider per row, above the label, not a second one under it. */
+    .ga_connector_wrap .ga_connector_form_table > tbody > tr:not( :first-child ) > td {
+        border-top: 0;
+    }
+
+    /* Core makes a cell's first label an inline-block; keep the checkbox beside its text. */
+    .ga_connector_wrap .form-table td > .ga_connector_manual_label {
+        display: flex;
+        margin-top: 0;
+    }
+
+    .ga_connector_wrap .ga_connector_card.ga_connector_status_card {
+        padding: 16px;
+    }
+
+    .ga_connector_wrap .ga_connector_status_watermark {
+        top: -24px;
+        right: -64px;
+        width: 220px;
+        height: 220px;
+    }
+
+    .ga_connector_wrap .ga_connector_status_brand {
+        margin-bottom: 16px;
+    }
+
+    .ga_connector_wrap .ga_connector_status_line {
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .ga_connector_wrap .ga_connector_status_icon {
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+        line-height: 32px;
+    }
+
+    .ga_connector_wrap .ga_connector_tracking_notes,
+    .ga_connector_wrap .ga_connector_manual_guides {
+        margin-left: 0;
+    }
+
+    .ga_connector_wrap .ga_connector_api_key_field {
+        max-width: none;
+    }
+
+    /* 16px, as core uses for inputs here, so iOS doesn't zoom in on focus. */
+    .ga_connector_wrap .ga_connector_pill_input,
+    .ga_connector_wrap textarea.ga_connector_domains_source {
+        font-size: 16px;
+    }
 }

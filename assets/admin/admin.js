@@ -121,19 +121,8 @@
 
                 button.addEventListener(
                     'click', function () {
-                        var revealed   = target.getAttribute('type') === 'text';
-                        var realValue  = target.getAttribute('data-real-value');
-                        var maskedValue = target.getAttribute('data-masked-value');
+                        var revealed = target.getAttribute('type') === 'text';
                         target.setAttribute('type', revealed ? 'password' : 'text');
-                        if (realValue ) {
-                            // Only swap when the input still holds one of the placeholder values,
-                            // so a user-entered key isn't clobbered.
-                            if (! revealed && target.value === maskedValue ) {
-                                 target.value = realValue;
-                            } else if (revealed && target.value === realValue ) {
-                                target.value = maskedValue;
-                            }
-                        }
                         button.setAttribute('aria-pressed', revealed ? 'false' : 'true');
                         button.setAttribute('title', revealed ? showLabel : hideLabel);
                         if (label ) {
@@ -181,6 +170,7 @@
         }
 
         var placeholder = container.getAttribute('data-input-placeholder') || '';
+        var inputLabel  = container.getAttribute('data-input-label') || '';
         var removeTpl   = container.getAttribute('data-remove-label') || 'Remove %s';
         var domains     = [];
 
@@ -208,6 +198,9 @@
         input.setAttribute('spellcheck', 'false');
         if (placeholder ) {
             input.setAttribute('placeholder', placeholder);
+        }
+        if (inputLabel ) {
+            input.setAttribute('aria-label', inputLabel);
         }
 
         container.insertBefore(field, source);
@@ -342,6 +335,102 @@
         sync();
     }
 
+    // Follows the tracking type radios before the form is saved: shows the
+    // parts of the page that apply to the selected type (elements carrying
+    // data-ga-connector-types="<type> <type>") and swaps the manual snippet
+    // to that type's version.
+    function installTrackingTypeToggle()
+    {
+        var radios = document.querySelectorAll('.ga_connector_tracking_type_radio');
+        if (! radios.length ) {
+            return;
+        }
+        var scoped  = document.querySelectorAll('.ga_connector_wrap [data-ga-connector-types]');
+        var snippet = document.querySelector('#ga_connector_manual_snippet');
+
+        function sync()
+        {
+            var checked = document.querySelector('.ga_connector_tracking_type_radio:checked');
+            if (! checked ) {
+                return;
+            }
+            var type = checked.value;
+
+            scoped.forEach(
+                function ( el ) {
+                    var types = ( el.getAttribute('data-ga-connector-types') || '' ).split(/\s+/);
+                    el.hidden = types.indexOf(type) === -1;
+                }
+            );
+
+            if (snippet ) {
+                var value = snippet.getAttribute('data-snippet-' + type);
+                if (value !== null ) {
+                    var maxRows = parseInt(snippet.getAttribute('data-max-rows'), 10) || 14;
+                    snippet.value = value;
+                    snippet.rows  = Math.min(maxRows, value.split('\n').length);
+                }
+            }
+        }
+
+        radios.forEach(
+            function ( radio ) {
+                radio.addEventListener('change', sync);
+            }
+        );
+
+        sync();
+    }
+
+    // "Change API key" (a <details> in the API key row) opens the key input
+    // and moves focus into it; Cancel empties the input, closes it again and
+    // returns focus to the button.
+    function installKeyChange()
+    {
+        var input  = document.getElementById('ga_connector_api_key');
+        var reveal = document.querySelector('.ga_connector_key_change .ga_connector_reveal_button');
+        var cancel = document.querySelector('.ga_connector_key_cancel');
+
+        function clearInput()
+        {
+            if (! input ) {
+                return;
+            }
+            input.value = '';
+            if (reveal && input.getAttribute('type') === 'text' ) {
+                reveal.click();
+            }
+        }
+
+        var details = document.querySelector('.ga_connector_key_change');
+        if (! details ) {
+            return;
+        }
+        var summary = details.querySelector('summary');
+
+        summary.addEventListener(
+            'click', function () {
+                window.requestAnimationFrame(
+                    function () {
+                        if (details.open && input ) {
+                            input.focus();
+                        }
+                    }
+                );
+            }
+        );
+
+        if (cancel ) {
+            cancel.addEventListener(
+                'click', function () {
+                    clearInput();
+                    details.open = false;
+                    summary.focus();
+                }
+            );
+        }
+    }
+
     document.addEventListener(
         'DOMContentLoaded', function () {
             var snippet = document.querySelector('.ga_connector_snippet');
@@ -349,7 +438,9 @@
                 selectOnFocus(snippet);
             }
 
+            installTrackingTypeToggle();
             installManualToggle();
+            installKeyChange();
             installCopyButtons();
             installRevealButtons();
             installDomainPills();

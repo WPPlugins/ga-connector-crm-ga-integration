@@ -11,6 +11,7 @@ declare( strict_types=1 );
 namespace GA_Connector\Settings;
 
 use GA_Connector\Api\TrackingApiClient;
+use GA_Connector\Support\Options;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,6 +28,30 @@ final class AccountVerifier {
 	public const STATUS_SUBSCRIPTION_LAPSED = 'subscription_lapsed';
 	public const STATUS_NETWORK_ERROR       = 'network_error';
 	public const STATUS_UNKNOWN             = 'unknown';
+
+	/**
+	 * Why the API recommends a tracking type. Smart tracking doesn't work
+	 * with the account's CRM, or the account has none.
+	 */
+	public const REASON_CRM_UNSUPPORTED = 'crm_unsupported';
+
+	/**
+	 * The CRM works with smart tracking, and the tracking the account ran in
+	 * the last 30 days decided the type.
+	 */
+	public const REASON_USAGE = 'usage';
+
+	/**
+	 * The CRM works with smart tracking, and the account has no recent
+	 * tracking that counts, so smart tracking is recommended.
+	 */
+	public const REASON_CRM_SUPPORTED = 'crm_supported';
+
+	private const RECOMMENDATION_REASONS = array(
+		self::REASON_CRM_UNSUPPORTED,
+		self::REASON_USAGE,
+		self::REASON_CRM_SUPPORTED,
+	);
 
 	/**
 	 * Whether a verification status is a definitive rejection that should
@@ -55,6 +80,9 @@ final class AccountVerifier {
 	 *     account_name?: string,
 	 *     account_email?: string,
 	 *     allowed_domains?: array<int,string>,
+	 *     crm?: string,
+	 *     recommended_tracking_type?: string,
+	 *     recommendation_reason?: string,
 	 *     message: string
 	 * }
 	 */
@@ -140,13 +168,42 @@ final class AccountVerifier {
 		}
 
 		return array(
-			'status'          => self::STATUS_CONNECTED,
-			'account_id'      => isset( $body['account_id'] ) ? (string) $body['account_id'] : '',
-			'account_name'    => isset( $body['account_name'] ) ? (string) $body['account_name'] : '',
-			'account_email'   => isset( $body['email'] ) ? (string) $body['email'] : '',
-			'allowed_domains' => $allowed_domains,
-			'message'         => __( 'Connected.', 'ga-connector-crm-ga-integration' ),
+			'status'                    => self::STATUS_CONNECTED,
+			'account_id'                => isset( $body['account_id'] ) ? (string) $body['account_id'] : '',
+			'account_name'              => isset( $body['account_name'] ) ? (string) $body['account_name'] : '',
+			'account_email'             => isset( $body['email'] ) ? (string) $body['email'] : '',
+			'allowed_domains'           => $allowed_domains,
+			'crm'                       => isset( $body['crm'] ) && is_string( $body['crm'] ) ? trim( $body['crm'] ) : '',
+			'recommended_tracking_type' => $this->recommended_tracking_type( $body ),
+			'recommendation_reason'     => $this->recommendation_reason( $body ),
+			'message'                   => __( 'Connected.', 'ga-connector-crm-ga-integration' ),
 		);
+	}
+
+	/**
+	 * The tracking type the API recommends for the account (smart,
+	 * cookie_based or both, the same names this plugin saves), or '' when
+	 * the API sends none or one this plugin version doesn't know. The API
+	 * decides from the account's CRM and the tracking it ran recently, so
+	 * the plugin keeps no CRM list or usage rule of its own and both can
+	 * change without a plugin update.
+	 *
+	 * @param array<string,mixed> $body Decoded /account response.
+	 */
+	private function recommended_tracking_type( array $body ): string {
+		$value = $body['recommended_tracking_type'] ?? '';
+		return is_string( $value ) && Options::is_valid_tracking_type( $value ) ? $value : '';
+	}
+
+	/**
+	 * Why the API recommends that type (one of the REASON_* constants), or ''
+	 * when it sends none or one this plugin version doesn't know.
+	 *
+	 * @param array<string,mixed> $body Decoded /account response.
+	 */
+	private function recommendation_reason( array $body ): string {
+		$value = $body['recommendation_reason'] ?? '';
+		return is_string( $value ) && in_array( $value, self::RECOMMENDATION_REASONS, true ) ? $value : '';
 	}
 
 	/**

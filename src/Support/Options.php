@@ -33,16 +33,50 @@ final class Options {
 
 	private const API_PATH = '/api/v1';
 
+	/*
+	 * Tracking types, named after the products customers see. GA Connector
+	 * has two tracking products, and a site can run either one or both:
+	 *
+	 * - smart:        smart tracking, GA Connector's server-side script
+	 *                 (track), proxied through this site's REST API with the
+	 *                 API key attached on the server. The default, and the
+	 *                 only behavior of plugin versions before the setting
+	 *                 existed.
+	 * - cookie_based: cookie-based tracking, GA Connector's cookie-based
+	 *                 script (tracker), also proxied through this site's REST
+	 *                 API, from gacjs.com. It stores the traffic source in
+	 *                 first-party cookies and fills hidden fields in the
+	 *                 site's forms.
+	 */
+	public const TRACKING_TYPE_SMART        = 'smart';
+	public const TRACKING_TYPE_COOKIE_BASED = 'cookie_based';
+	public const TRACKING_TYPE_BOTH         = 'both';
+
+	/**
+	 * Values that unreleased test builds (Nov 2026) saved before the types
+	 * were named after the products, and the type each one means now.
+	 */
+	private const LEGACY_TRACKING_TYPES = array(
+		'track'   => self::TRACKING_TYPE_SMART,
+		'tracker' => self::TRACKING_TYPE_COOKIE_BASED,
+	);
+
+	/**
+	 * Where the plugin fetches tracker from. Production sites always use
+	 * gacjs.com. When the developer API endpoint points anywhere other than
+	 * production, tracker comes from staging, so test sites never send traffic
+	 * to production tracker.
+	 */
+	private const TRACKER_ORIGIN_PRODUCTION = 'https://gacjs.com';
+	private const TRACKER_ORIGIN_STAGING    = 'https://staging.gacjs.com';
+
 	/**
 	 * Returns the full settings array, populated with defaults.
 	 *
 	 * @return array<string, mixed>
 	 */
 	public static function all(): array {
-		$stored = get_option( self::OPTION_KEY, array() );
-		if ( ! is_array( $stored ) ) {
-			$stored = array();
-		}
+		$stored = self::stored();
 
 		$defaults = array(
 			'api_key'          => '',
@@ -52,20 +86,31 @@ final class Options {
 			'api_base_custom'  => '',
 			'internal_domains' => array(),
 			'tracking_blocked' => false,
+			'tracking_type'    => self::TRACKING_TYPE_SMART,
 		);
 
 		return array_merge( $defaults, $stored );
 	}
 
 	/**
+	 * The stored settings as saved, without defaults.
+	 *
+	 * @return array<string, mixed>
+	 */
+	private static function stored(): array {
+		$stored = get_option( self::OPTION_KEY, array() );
+		return is_array( $stored ) ? $stored : array();
+	}
+
+	/**
 	 * Persists a partial settings update (merges into existing values).
+	 * Merges over what is stored, not over the defaults, so a setting that
+	 * was never saved stays unsaved: saved_tracking_type() relies on that.
 	 *
 	 * @param array<string, mixed> $partial Values to merge in.
 	 */
 	public static function update( array $partial ): void {
-		$current = self::all();
-		$next    = array_merge( $current, $partial );
-		update_option( self::OPTION_KEY, $next, false );
+		update_option( self::OPTION_KEY, array_merge( self::stored(), $partial ), false );
 	}
 
 	/**
@@ -95,6 +140,91 @@ final class Options {
 	 */
 	public static function manual_injection(): bool {
 		return (bool) self::all()['manual_injection'];
+	}
+
+	/**
+	 * The configured tracking type, falling back to smart when unset or
+	 * invalid so installs that predate the setting keep their behavior.
+	 */
+	public static function tracking_type(): string {
+		$value = self::normalize_tracking_type( self::all()['tracking_type'] );
+		return '' !== $value ? $value : self::TRACKING_TYPE_SMART;
+	}
+
+	/**
+	 * The tracking type an admin saved, or null when none is saved yet. That
+	 * is a new install until its first successful connect, and a site
+	 * updated from 0.9.x until its first save. Both still run smart tracking
+	 * (see tracking_type()); the settings page uses this to tell a saved
+	 * choice from that fallback.
+	 */
+	public static function saved_tracking_type(): ?string {
+		$value = self::normalize_tracking_type( self::stored()['tracking_type'] ?? null );
+		return '' !== $value ? $value : null;
+	}
+
+	/**
+	 * A tracking type as stored or submitted, with the values of unreleased
+	 * test builds read as the types they mean now; '' when it isn't one.
+	 *
+	 * @param mixed $value Stored or submitted value.
+	 */
+	public static function normalize_tracking_type( $value ): string {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+		$value = self::LEGACY_TRACKING_TYPES[ $value ] ?? $value;
+		return self::is_valid_tracking_type( $value ) ? $value : '';
+	}
+
+	/**
+	 * Whether the site runs smart tracking: the server-side script (track),
+	 * proxied through this site.
+	 */
+	public static function uses_smart_tracking(): bool {
+		return self::TRACKING_TYPE_COOKIE_BASED !== self::tracking_type();
+	}
+
+	/**
+	 * Whether the site runs cookie-based tracking: the cookie-based script
+	 * (tracker) from gacjs.com.
+	 */
+	public static function uses_cookie_based_tracking(): bool {
+		return self::TRACKING_TYPE_SMART !== self::tracking_type();
+	}
+
+	/**
+	 * The list of valid tracking types.
+	 *
+	 * @return array<int,string>
+	 */
+	public static function allowed_tracking_types(): array {
+		return array(
+			self::TRACKING_TYPE_SMART,
+			self::TRACKING_TYPE_COOKIE_BASED,
+			self::TRACKING_TYPE_BOTH,
+		);
+	}
+
+	/**
+	 * Whether the given value is a recognized tracking type.
+	 *
+	 * @param string $type Tracking type identifier.
+	 */
+	public static function is_valid_tracking_type( string $type ): bool {
+		return in_array( $type, self::allowed_tracking_types(), true );
+	}
+
+	/**
+	 * The origin the plugin fetches tracker's /js and /sjs from, with no
+	 * trailing slash: gacjs.com in production, and staging.gacjs.com whenever
+	 * the developer API endpoint is set to anything other than production.
+	 * Only the site's server calls it; browsers never do.
+	 */
+	public static function tracker_origin(): string {
+		return self::MODE_PRODUCTION === self::api_base_mode()
+			? self::TRACKER_ORIGIN_PRODUCTION
+			: self::TRACKER_ORIGIN_STAGING;
 	}
 
 	/**
