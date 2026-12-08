@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       GA Connector – CRM & GA integration
  * Description:       Connect your CRM with Google Analytics and find out where your sales are really coming from.
- * Version:           0.10.0
+ * Version:           1.0.0
  * Requires at least: 5.7
  * Requires PHP:      7.4
  * Author:            GA Connector
@@ -23,7 +23,7 @@ if ( defined( 'GA_CONNECTOR_VERSION' ) ) {
 	return;
 }
 
-define( 'GA_CONNECTOR_VERSION', '0.10.0' );
+define( 'GA_CONNECTOR_VERSION', '1.0.0' );
 define( 'GA_CONNECTOR_PLUGIN_FILE', __FILE__ );
 define( 'GA_CONNECTOR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GA_CONNECTOR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

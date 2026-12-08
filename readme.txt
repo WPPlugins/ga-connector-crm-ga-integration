@@ -4,7 +4,7 @@ Tags: attribution, utm, lead tracking, crm, salesforce
 Requires at least: 5.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 0.10.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -196,6 +196,9 @@ For the fastest resolution, contact the GA Connector team directly through [gaco
 
 == Changelog ==
 
+= 1.0.0 =
+* First stable release. It has the same features as 0.10.0, and your tracking and settings stay as they are.
+
 = 0.10.0 =
 * New: cookie-based tracking, alongside smart tracking. Choose one or both under **Tracking type**.
 * The plugin picks the tracking type that suits your GA Connector account when you first connect.
@@ -221,6 +224,9 @@ For the fastest resolution, contact the GA Connector team directly through [gaco
 * Works on multisite, with a separate API key for each site.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+First stable release. Nothing changes in your tracking or settings.
 
 = 0.10.0 =
 Adds cookie-based tracking and a redesigned settings page. Your site keeps smart tracking until you choose another tracking type.
