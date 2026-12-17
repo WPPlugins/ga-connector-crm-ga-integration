@@ -58,9 +58,51 @@ final class IdentifyController {
 			),
 		);
 
+		$ga = self::ga_identifiers( $params['ga'] ?? null );
+		if ( ! empty( $ga ) ) {
+			$body['ga'] = $ga;
+		}
+
 		$result = ( new TrackingApiClient() )->post_identify( $body );
 
 		return self::proxy_response( $result );
+	}
+
+	/**
+	 * Picks the GA identifiers the tracking API accepts from the browser's
+	 * `ga` object, so they are stored on the visitor and reach the CRM.
+	 *
+	 * The API rejects the whole identify call when `ga` has an unknown key
+	 * or a value over its length limit, so only known non-empty strings
+	 * within those limits are kept.
+	 *
+	 * @param mixed $ga The `ga` value from the request body.
+	 * @return array<string,string> Identifiers to forward; empty when none.
+	 */
+	private static function ga_identifiers( $ga ): array {
+		if ( ! is_array( $ga ) ) {
+			return array();
+		}
+
+		$limits = array(
+			'measurement_id' => 64,
+			'client_id'      => 128,
+			'session_id'     => 64,
+		);
+
+		$identifiers = array();
+		foreach ( $limits as $key => $max_length ) {
+			if ( ! isset( $ga[ $key ] ) || ! is_string( $ga[ $key ] ) ) {
+				continue;
+			}
+			$value = $ga[ $key ];
+			if ( '' === $value || strlen( $value ) > $max_length ) {
+				continue;
+			}
+			$identifiers[ $key ] = $value;
+		}
+
+		return $identifiers;
 	}
 
 	/**
